@@ -1,0 +1,34 @@
+{%load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" type = "text/css" href = {% static 'css/stil.css' %}>
+        <title>{% block title %}Pagina mea{% endblock %}</title>
+    </head>
+    <body>
+        {%block header%}
+        <header>
+            <h1>Site-ul meu</h1>
+            <nav>
+                <ul>
+                    <li><a href = '{% url "info"%}'>Informatii</a></li>
+                    <li><a href = '{% url "despre"%}'>Despre</a></li>
+                    <li><a href = '{% url "istoric"%}'>Istoric</a></li>
+                    <li><a href = '{% url "produse"%}'>Produse</a></li>
+                    <li><a href = '{% url "contact"%}'>Contact</a></li>
+                </ul>
+            </nav>
+        </header> 
+        {%endblock header%}      
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+        <footer>
+            <p>{{info_copyright}}</p>
+            <p>Telefon {{nr_telefon}}</p>
+            <p>Adresa sediu {{adresa_sediu}}</p>
+            <p>Anul infiintarii {{anul_infiintarii}}</p>
+            <p>IP {{ip}}</p>
+        </footer>
+    </body>
+</html>
